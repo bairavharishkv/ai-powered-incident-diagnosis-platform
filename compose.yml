@@ -1,0 +1,71 @@
+name: pulse-incident-platform
+services:
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+    volumes:
+      - kafka-data:/tmp/kraft-combined-logs
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list >/dev/null 2>&1"]
+      interval: 8s
+      timeout: 5s
+      retries: 20
+  gateway:
+    build: ./gateway
+    depends_on:
+      kafka:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8091:8091"
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      DB_URL: jdbc:h2:file:/app/data/pulse
+      JWT_SECRET: ${JWT_SECRET:?Run scripts/setup_env.py}
+      OPERATOR_PASSWORD: ${OPERATOR_PASSWORD:?Run scripts/setup_env.py}
+      REVIEWER_PASSWORD: ${REVIEWER_PASSWORD:?Run scripts/setup_env.py}
+      BETA_PASSWORD: ${BETA_PASSWORD:?Run scripts/setup_env.py}
+    volumes:
+      - gateway-data:/app/data
+    restart: on-failure
+  worker:
+    build:
+      context: .
+      dockerfile: worker/Dockerfile
+    depends_on:
+      kafka:
+        condition: service_healthy
+      gateway:
+        condition: service_started
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      WORKER_DB: /app/data/worker.sqlite
+      DIAGNOSIS_MODE: ${DIAGNOSIS_MODE:-local}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      LLM_INPUT_USD_PER_M: ${LLM_INPUT_USD_PER_M:-0}
+      LLM_OUTPUT_USD_PER_M: ${LLM_OUTPUT_USD_PER_M:-0}
+      LLM_DAILY_BUDGET_USD: ${LLM_DAILY_BUDGET_USD:-1}
+      LLM_DAILY_CALLS: ${LLM_DAILY_CALLS:-50}
+    volumes:
+      - worker-data:/app/data
+    restart: on-failure
+volumes:
+  kafka-data:
+  gateway-data:
+  worker-data:

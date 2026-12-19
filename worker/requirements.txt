@@ -1,0 +1,2 @@
+confluent-kafka==2.12.2
+httpx==0.28.1

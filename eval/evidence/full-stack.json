@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "checks": [
+    "unauthenticated request refused",
+    "idempotent submission and conflicting duplicate refusal",
+    "Kafka pipeline produced evidence-grounded leading hypothesis",
+    "tenant record isolation",
+    "operator cannot approve",
+    "foreign reviewer cannot approve",
+    "stale version refused",
+    "authorized approval records a decision only; replay refused",
+    "ordered audit timeline recorded",
+    "authorized rejection",
+    "competing hypotheses abstain; approval refused",
+    "foreign historical evidence not retrieved",
+    "same tenant context retrieved"
+  ],
+  "checkCount": 13,
+  "elapsedMs": 5452.84,
+  "mode": "local",
+  "approvalExecution": "NOT_EXECUTED"
+}

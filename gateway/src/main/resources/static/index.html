@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><title>Pulse · Incident Intelligence</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<section id="login" class="login-shell">
+  <div class="login-brand"><div class="brand-mark">P</div><h1>Pulse</h1><p>Incident intelligence for reliability teams</p><div class="login-art"><div class="art-line"></div><span>Detect.</span><span>Diagnose.</span><span>Decide.</span></div></div>
+  <form id="login-form" class="login-card"><div class="eyebrow">Workspace access</div><h2>Sign in to Pulse</h2><p>Use your local demo credentials to access the incident workspace.</p>
+    <label for="username">Account</label><select id="username"><option>alpha-operator</option><option>alpha-reviewer</option><option>beta-reviewer</option></select>
+    <label for="password">Password</label><input id="password" type="password" required autocomplete="current-password" placeholder="From your local .env">
+    <button class="primary" type="submit">Sign in <span>→</span></button><p id="login-error" role="alert" class="error"></p>
+  </form>
+</section>
+<div id="workspace" hidden class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">P</div><div><strong>Pulse</strong><small>Incident intelligence</small></div></div>
+    <div class="tenant-card"><span class="dot"></span><div><strong id="tenant"></strong><small id="role"></small></div></div>
+    <div class="nav-label">Operations</div>
+    <button id="nav-queue" class="nav active"><span class="nav-icon">▤</span> Incident queue</button>
+    <button id="nav-new" class="nav"><span class="nav-icon">＋</span> Ingest incident</button>
+    <div class="sidebar-foot"><div class="safety"><span class="dot"></span> Human approval enabled<small>No automated execution</small></div><div class="identity"><div class="avatar" id="initials">P</div><div><strong id="user"></strong><small>Local demo</small></div></div><button id="logout" class="logout">Sign out <span>↗</span></button></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><span class="breadcrumb">Operations</span> <span class="separator">/</span> <strong id="page-title">Incident queue</strong></div><span class="live"><span class="dot"></span> Tenant-scoped workspace</span></header>
+    <div id="queue-view" class="page">
+      <div class="heading"><div><div class="eyebrow">Reliability operations</div><h1>Incident diagnosis</h1><p>Review evidence, evaluate hypotheses and decide on remediation.</p></div><button id="new-button" class="primary">＋ New incident</button></div>
+      <div class="stats">
+        <button class="stat active" data-filter="ALL"><span>Total incidents</span><strong id="stat-total">—</strong><small>All workflow states</small></button>
+        <button class="stat" data-filter="AWAITING_APPROVAL"><span>Awaiting review</span><strong id="stat-review">—</strong><small class="amber">Human decision needed</small></button>
+        <button class="stat" data-filter="NEEDS_INVESTIGATION"><span>Needs investigation</span><strong id="stat-investigate">—</strong><small>Insufficient or competing evidence</small></button>
+        <button class="stat" data-filter="APPROVED"><span>Approved plans</span><strong id="stat-approved">—</strong><small>Not executed</small></button>
+      </div>
+      <p id="global-error" class="error" role="alert"></p>
+      <div class="workbench">
+        <section class="panel queue"><div class="panel-head"><div><h2>Incidents</h2><span id="queue-count" class="muted">Loading…</span></div><button id="refresh" class="secondary">↻ Refresh</button></div><div id="queue-list" class="queue-list"></div></section>
+        <section class="panel detail" id="detail"><div id="empty" class="empty"><span class="empty-icon">◎</span><h2>Select an incident</h2><p>Open a record to inspect the diagnosis, historical context and review status.</p></div>
+          <div id="detail-body" hidden>
+            <div class="detail-header"><div><div class="detail-tags"><span id="incident-severity" class="badge"></span><span id="incident-state" class="badge"></span><span id="incident-external" class="mono muted"></span></div><h2 id="incident-summary"></h2><p id="incident-meta" class="muted"></p></div></div>
+            <section class="detail-section"><div class="section-head"><h3>Observed signals</h3></div><div id="signals" class="chips"></div></section>
+            <section id="pending-section" class="detail-section pending"><h3>Diagnosis pending</h3><p>Incident is queued for the Kafka worker. This view refreshes automatically.</p></section>
+            <div id="diagnosis" hidden>
+              <section class="detail-section"><div class="section-head"><h3>Agent workflow</h3><span id="mode" class="badge"></span></div><div id="trace" class="trace"></div><p id="rationale" class="rationale"></p></section>
+              <section class="detail-section"><div class="section-head"><h3>Root-cause hypotheses</h3><span class="muted">Heuristic confidence · not probability</span></div><div id="hypotheses"></div></section>
+              <section class="detail-section"><div class="section-head"><h3>Historical evidence</h3><span id="evidence-count" class="muted"></span></div><div id="evidence"></div><p id="llm-note" hidden class="llm-note"></p></section>
+              <section class="detail-section" id="remediation-section"><div class="section-head"><h3>Recommended remediation</h3><span class="badge warning">Review required</span></div><div id="remediation"></div></section>
+              <section id="review" class="detail-section review" hidden><div class="section-head"><h3>Human approval</h3><span class="badge warning">Decision gate</span></div><p>Approval records an authorized decision. Pulse never executes a change.</p><form id="review-form"><label for="review-reason">Decision rationale</label><textarea id="review-reason" maxlength="300" rows="2" required placeholder="Record the review findings and justification…"></textarea><div class="review-actions"><button type="button" class="secondary reject" id="reject">Reject plan</button><button type="submit" class="primary" id="approve">Approve plan</button></div><span class="error" id="review-error" role="alert"></span></form><p id="review-note" class="muted"></p></section>
+              <section id="decision-section" hidden class="detail-section"><h3>Recorded decision</h3><div id="decision" class="decision"></div></section>
+            </div>
+            <section class="detail-section"><div class="section-head"><h3>Audit timeline</h3><span class="muted">Latest workflow activity</span></div><div id="timeline"></div></section>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div id="new-view" class="page" hidden>
+      <div class="heading"><div><div class="eyebrow">Incident ingestion</div><h1>Report an incident</h1><p>Submit a structured observation to the event-driven diagnosis pipeline.</p></div><button id="cancel-new" class="secondary">Back to queue</button></div>
+      <div class="new-grid"><form id="incident-form" class="panel create-form"><h2>Incident details</h2><label for="template">Load a sample scenario</label><select id="template"><option value="">Custom incident</option><option value="pool">Connection pool exhaustion</option><option value="lag">Kafka consumer lag</option><option value="release">Release regression</option><option value="ambiguous">Competing causes</option><option value="unknown">Unknown incident</option></select>
+      <label for="external">External incident ID</label><input id="external" required maxlength="80" pattern="[a-zA-Z0-9._\-]+" placeholder="INC-2026-001">
+      <div class="form-row"><div><label for="service">Service</label><input id="service" required pattern="[a-z0-9\-]+" maxlength="64" placeholder="payments-api"></div><div><label for="severity">Severity</label><select id="severity"><option>P1</option><option selected>P2</option><option>P3</option><option>P4</option></select></div></div>
+      <label for="summary">Incident summary</label><textarea id="summary" rows="3" maxlength="300" required placeholder="Brief synthetic description of the observed failure"></textarea><label for="signal-input">Observed signals (comma-separated)</label><textarea id="signal-input" rows="3" required placeholder="db_pool_wait, db_pool_exhausted, db_latency"></textarea><p class="muted">Use 1–12 lowercase signal identifiers. Do not submit confidential logs or credentials.</p>
+      <p class="error" id="create-error" role="alert"></p><button class="primary" type="submit" id="submit-incident">Submit incident →</button></form>
+      <aside class="panel process"><h2>What happens next</h2><ol><li><strong>Ingestion</strong><p>Persist the incident and Kafka outbox event atomically.</p></li><li><strong>Evidence retrieval</strong><p>Compare observed signals against tenant-scoped prior incidents.</p></li><li><strong>Diagnosis</strong><p>Rank plausible causes, critique evidence and propose a controlled plan.</p></li><li><strong>Review</strong><p>An authorized reviewer approves or rejects the recommendation.</p></li></ol></aside></div>
+    </div>
+  </main>
+</div>
+</body></html>

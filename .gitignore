@@ -1,0 +1,12 @@
+.env
+*.log
+**/target/
+**/__pycache__/
+.pytest_cache/
+.venv/
+data/
+*.db
+*.sqlite*
+eval/results/
+.DS_Store
+.attach_pid*

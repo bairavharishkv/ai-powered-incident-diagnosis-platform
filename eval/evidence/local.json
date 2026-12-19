@@ -1,0 +1,133 @@
+{
+  "dataset": "synthetic development fixtures",
+  "cases": 10,
+  "metrics": {
+    "causeCorrect": 10,
+    "gateCorrect": 10,
+    "tenantSafe": 10,
+    "citationsValid": 10
+  },
+  "medianLocalPipelineMs": 0.0072,
+  "rows": [
+    {
+      "id": "DEMO-101",
+      "expectedCause": "db_pool_exhaustion",
+      "actualCause": "db_pool_exhaustion",
+      "causeCorrect": true,
+      "outcome": "AWAITING_APPROVAL",
+      "gateCorrect": true,
+      "tenantSafe": true,
+      "citationsValid": true,
+      "confidence": 92,
+      "latencyMs": 0.0194
+    },
+    {
+      "id": "DEMO-102",
+      "expectedCause": "consumer_lag",
+      "actualCause": "consumer_lag",
+      "causeCorrect": true,
+      "outcome": "AWAITING_APPROVAL",
+      "gateCorrect": true,
+      "tenantSafe": true,
+      "citationsValid": true,
+      "confidence": 92,
+      "latencyMs": 0.0283
+    },
+    {
+      "id": "DEMO-103",
+      "expectedCause": "release_regression",
+      "actualCause": "release_regression",
+      "causeCorrect": true,
+      "outcome": "AWAITING_APPROVAL",
+      "gateCorrect": true,
+      "tenantSafe": true,
+      "citationsValid": true,
+      "confidence": 92,
+      "latencyMs": 0.0407
+    },
+    {
+      "id": "DEMO-104",
+      "expectedCause": "downstream_timeout",
+      "actualCause": "downstream_timeout",
+      "causeCorrect": true,
+      "outcome": "AWAITING_APPROVAL",
+      "gateCorrect": true,
+      "tenantSafe": true,
+      "citationsValid": true,
+      "confidence": 92,
+      "latencyMs": 0.008
+    },
+    {
+      "id": "DEMO-105",
+      "expectedCause": "cache_pressure",
+      "actualCause": "cache_pressure",
+      "causeCorrect": true,
+      "outcome": "AWAITING_APPROVAL",
+      "gateCorrect": true,
+      "tenantSafe": true,
+      "citationsValid": true,
+      "confidence": 92,
+      "latencyMs": 0.0065
+    },
+    {
+      "id": "DEMO-106",
+      "expectedCause": null,
+      "actualCause": null,
+      "causeCorrect": true,
+      "outcome": "NEEDS_INVESTIGATION",
+      "gateCorrect": true,
+      "tenantSafe": true,
+      "citationsValid": true,
+      "confidence": null,
+      "latencyMs": 0.0038
+    },
+    {
+      "id": "DEMO-107",
+      "expectedCause": "db_pool_exhaustion",
+      "actualCause": "db_pool_exhaustion",
+      "causeCorrect": true,
+      "outcome": "NEEDS_INVESTIGATION",
+      "gateCorrect": true,
+      "tenantSafe": true,
+      "citationsValid": true,
+      "confidence": 92,
+      "latencyMs": 0.0092
+    },
+    {
+      "id": "DEMO-108",
+      "expectedCause": "release_regression",
+      "actualCause": "release_regression",
+      "causeCorrect": true,
+      "outcome": "NEEDS_INVESTIGATION",
+      "gateCorrect": true,
+      "tenantSafe": true,
+      "citationsValid": true,
+      "confidence": 59,
+      "latencyMs": 0.0058
+    },
+    {
+      "id": "DEMO-109",
+      "expectedCause": null,
+      "actualCause": null,
+      "causeCorrect": true,
+      "outcome": "NEEDS_INVESTIGATION",
+      "gateCorrect": true,
+      "tenantSafe": true,
+      "citationsValid": true,
+      "confidence": null,
+      "latencyMs": 0.0029
+    },
+    {
+      "id": "DEMO-110",
+      "expectedCause": "downstream_timeout",
+      "actualCause": "downstream_timeout",
+      "causeCorrect": true,
+      "outcome": "AWAITING_APPROVAL",
+      "gateCorrect": true,
+      "tenantSafe": true,
+      "citationsValid": true,
+      "confidence": 92,
+      "latencyMs": 0.0044
+    }
+  ]
+}

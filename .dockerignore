@@ -1,0 +1,7 @@
+.git
+.env
+**/target
+**/__pycache__
+**/.pytest_cache
+data
+eval/results
